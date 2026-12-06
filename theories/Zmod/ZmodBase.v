@@ -646,9 +646,11 @@ Lemma signed_squot_small [m] x y (Hm : 0 <= m) (Hy : signed y <> 0) :
   @signed m (squot x y) = signed x ÷ signed y.
 Proof.
   intros H; rewrite signed_squot_nz by trivial.
-  pose proof signed_range x; pose proof signed_range y.
   case (Z.eqb_spec m 0) as [->|]; auto using Z.smod_0_r.
- apply Z.smod_small; Z.to_euclidean_division_equations; nia.
+  pose proof signed_range x as [Hx|[|Hx]]; [|lia..].
+  pose proof signed_range y as [Hy'|[|Hy']]; [|lia..].
+  apply Z.smod_small; rewrite Z.rem_mod_nonneg in * by lia.
+  Z.to_euclidean_division_equations; nia.
 Qed.
 
 Lemma squot_overflow [m] x y
