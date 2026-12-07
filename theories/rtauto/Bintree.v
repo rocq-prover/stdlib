@@ -182,10 +182,10 @@ case_eq (i ?= j).
   induction j;destruct T;simpl;try (apply IHj);congruence.
 - unfold Pos.compare.
   generalize i;clear i;induction j;destruct T;simpl in H|-*;
-    destruct i;simpl;try rewrite (IHj _ H);try (destruct i;simpl;congruence);reflexivity|| congruence.
+    destruct i;simpl in H|-*;try rewrite (IHj _ H);try (destruct i;simpl;congruence);reflexivity|| congruence.
 - unfold Pos.compare.
   generalize i;clear i;induction j;destruct T;simpl in H|-*;
-    destruct i;simpl;try rewrite (IHj _ H);try (destruct i;simpl;congruence);reflexivity|| congruence.
+    destruct i;simpl in H|-*;try rewrite (IHj _ H);try (destruct i;simpl;congruence);reflexivity|| congruence.
 Qed.
 
 Record Store : Type :=
