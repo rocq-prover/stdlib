@@ -1,4 +1,10 @@
-{ mkCoqDerivation, metarocq, version ? null }:
+{
+  mkCoqDerivation,
+  metarocq-safechecker-plugin,
+  metarocq-erasure-plugin,
+  metarocq-translations,
+  version ? null
+}:
 
 mkCoqDerivation {
   pname = "metarocq-test";
@@ -8,7 +14,11 @@ mkCoqDerivation {
 
   mlPlugin = true;
 
-  propagatedBuildInputs = [ metarocq ];
+  propagatedBuildInputs = [
+    metarocq-safechecker-plugin
+    metarocq-erasure-plugin
+    metarocq-translations
+  ];
 
   useDune = true;
 
