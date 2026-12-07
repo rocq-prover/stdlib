@@ -287,6 +287,8 @@ with builtins; with (import <nixpkgs> {}).lib; {
       mathcomp-real-closed.override.version = "master";
       stdlib-all.job = true;  # check that theories/All.v is up to date
       mathcomp-algebra-tactics.job = false;  # no longer in Rocq CI since Rocq 9.3
+      metarocq-quotation.job = false;  # no longer in MetaRocq https://github.com/MetaRocq/metarocq/pull/1374
+      metarocq = common-bundles.metarocq // { job = false; };  # because we no longer have quotation
     }; };
     "rocq-9.3" = { rocqPackages = common-bundles // {
       rocq-core.override.version = "9.3";
