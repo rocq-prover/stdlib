@@ -48,11 +48,11 @@ Extract Inductive nat => int [ "0" "Stdlib.Int.succ" ]
 (** Efficient (but uncertified) versions for usual [nat] functions *)
 
 Extract Constant plus => "(+)".
-Extract Constant pred => "fun n -> Stdlib.max 0 (n-1)".
-Extract Constant minus => "fun n m -> Stdlib.max 0 (n-m)".
+Extract Constant pred => "fun n -> Stdlib.Int.max 0 (n-1)".
+Extract Constant minus => "fun n m -> Stdlib.Int.max 0 (n-m)".
 Extract Constant mult => "( * )".
-Extract Inlined Constant max => "Stdlib.max".
-Extract Inlined Constant min => "Stdlib.min".
+Extract Inlined Constant max => "Stdlib.Int.max".
+Extract Inlined Constant min => "Stdlib.Int.min".
 (*Extract Inlined Constant nat_beq => "(=)".*)
 Extract Inlined Constant Nat.eqb => "(=)".
 Extract Inlined Constant EqNat.eq_nat_decide => "(=)".
@@ -60,12 +60,12 @@ Extract Inlined Constant EqNat.eq_nat_decide => "(=)".
 Extract Inlined Constant Peano_dec.eq_nat_dec => "(=)".
 
 Extract Constant Nat.compare =>
- "fun n m -> if n=m then Eq else if n<m then Lt else Gt".
+ "fun (n : int) m -> if n=m then Eq else if n<m then Lt else Gt".
 Extract Inlined Constant Compare_dec.leb => "(<=)".
 Extract Inlined Constant Compare_dec.le_lt_dec => "(<=)".
 Extract Inlined Constant Compare_dec.lt_dec => "(<)".
 Extract Constant Compare_dec.lt_eq_lt_dec =>
- "fun n m -> if n>m then None else Some (n<m)".
+ "fun (n : int) m -> if n>m then None else Some (n<m)".
 
 Extract Constant Nat.Even_or_Odd => "fun n -> n mod 2 = 0".
 Extract Constant Nat.div2 => "fun n -> n/2".
