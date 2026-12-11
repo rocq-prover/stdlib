@@ -27,7 +27,7 @@ Check # "|" true.
 Check "|"%string.
 
 (* Now forced to be a keyword *)
-Notation "a ""|"" b" := (a, b) (at level 50).
+Notation "a ""|"" b" := (a, b) (at level 50, left associativity).
 Check 2 "|" 4.
 
 End A.
