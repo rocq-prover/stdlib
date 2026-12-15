@@ -64,6 +64,9 @@ Definition mul {m} (x y : Zmod m) : Zmod m := of_Z m (x * y).
 
 (** ** Three notions of division *)
 
+(** Division by zero follows RISC-V: [udiv x zero] and [squot x zero] are
+   [opp one] (all ones in [bits n]), [umod x zero] and [srem x zero] are [x].
+   The quotients differ from [Z.div x 0 = 0] and [Z.quot x 0 = 0]. *)
 Definition udiv {m} (x y : Zmod m) : Zmod m :=
   if Z.eq_dec 0 y then opp one else
   let z := Z.div x y in
@@ -73,10 +76,24 @@ Definition udiv {m} (x y : Zmod m) : Zmod m :=
 Definition umod {m} (x y : Zmod m) : Zmod m :=
   of_small_Z m (Z.modulo (unsigned x) (unsigned y)).
 
+(** [squot x zero = opp one], see [udiv]. *)
 Definition squot {m} (x y : Zmod m) :=
   of_Z m (if signed y =? 0 then -1 else Z.quot (signed x) (signed y)).
 
 Definition srem {m} (x y : Zmod m) := of_Z m (Z.rem (signed x) (signed y)).
+
+(** The same operations restricted to a nonzero divisor. The quotients are the
+   convention-free core of division: every division-by-zero convention is one
+   of these plus a choice of value at [zero]. The remainders agree across
+   conventions ([x] at [zero]); their partial forms keep the four uniform and
+   let extraction use a native operation that rejects [zero]. *)
+Definition udiv_nz {m} (x y : Zmod m) (_ : y <> zero) : Zmod m := udiv x y.
+
+Definition umod_nz {m} (x y : Zmod m) (_ : y <> zero) : Zmod m := umod x y.
+
+Definition squot_nz {m} (x y : Zmod m) (_ : y <> zero) : Zmod m := squot x y.
+
+Definition srem_nz {m} (x y : Zmod m) (_ : y <> zero) : Zmod m := srem x y.
 
 Definition inv {m} (x : Zmod m) : Zmod m := of_small_Z m (Z.invmod (to_Z x) m).
 
