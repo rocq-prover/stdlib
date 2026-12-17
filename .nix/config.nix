@@ -134,6 +134,7 @@ with builtins; with (import <nixpkgs> {}).lib; {
       "mathcomp-zify"
       "math-classes"
       "MenhirLib"
+      "micromega-plugin"
       "mtac2"
       "neural-net-coq-interp"
       "paco"
@@ -240,7 +241,7 @@ with builtins; with (import <nixpkgs> {}).lib; {
       read-file.job = false;  # not in Rocq CI
       reglang.job = false;  # not in Rocq CI
       ssprove.job = false;  # not in Rocq CI
-      # smtcoq.override.version = "rocq-master";  # can't use rocq-master above as it isn't actually a rocq package yet
+      smtcoq.override.version = "rocq-master";  # can't use rocq-master above as it isn't actually a rocq package yet
       StructTact.job = false;  # not in Rocq CI
       TypedExtraction.job = false;  # not in Rocq CI
       TypedExtraction-common.job = false;  # not in Rocq CI
@@ -262,6 +263,7 @@ with builtins; with (import <nixpkgs> {}).lib; {
       mathcomp-field.job = true;  # dependency of analysis
       mathcomp.job = false;  # not a reverse dependency of Stdlib
       mathcomp-real-closed.job = false;  # not a reverse dependency of Stdlib
+      sf.job = false;  # temporarily disactivated in Rocq CI
       # To add a simple overlay applying to all bundles,
       # add, just below this comment, a line like
       #<package>.override.version = "<github_login>:<branch>";
@@ -271,30 +273,15 @@ with builtins; with (import <nixpkgs> {}).lib; {
       #   for a complete list of Coq packages available in Nix
       # * <github_login>:<branch> is such that this will use the branch <branch>
       #   from https://github.com/<github_login>/<repository>
-      bedrock2.override.version = "proux01:stdlib251";
-      coqutil.override.version = "proux01:stdlib251";
-      itauto.override.version = "proux01:stdlib251";
-      equations.override.version = "proux01:stdlib251";
-      equations-test.override.version = "proux01:stdlib251";
-      smtcoq.override.version = "proux01:stdlib251";
-      metarocq.override.version = "proux01:stdlib251";
-      metarocq-test.override.version = "proux01:stdlib251";
-      simple-io.override.version = "proux01:stdlib251";
-      waterproof.override.version = "proux01:stdlib251";
-      sf.job = false;  # temporarily disactivated in Rocq CI
-      micromega-plugin.override.version = "tify";
-      rocq-elpi.override.version = "proux01:stdlib251";
-      rocq-elpi-test.override.version = "proux01:stdlib251";
     };
   in {
     "rocq-master" = { rocqPackages = common-bundles // {
       rocq-core.override.version = "master";
       coq.override.version = "master";
       stdlib-test.job = true;
-      # rocq-elpi.override.version = "master";
-      # rocq-elpi-test.override.version = "master";
+      rocq-elpi.override.version = "master";
+      rocq-elpi-test.override.version = "master";
       hierarchy-builder.override.version = "master";
-      # micromega-plugin.override.version = "master";
       mathcomp.override.version = "master";
       mathcomp-bigenough.override.version = "master";
       mathcomp-finmap.override.version = "master";
