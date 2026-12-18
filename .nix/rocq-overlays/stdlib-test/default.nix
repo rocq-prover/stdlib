@@ -1,10 +1,10 @@
-{ rsync, rocq-core, stdlib, csdp, lib }:
+{ rsync, rocq-core, stdlib, lib }:
 
 lib.overrideRocqDerivation {
 
   pname = "stdlib-test";
 
-  propagatedBuildInputs = [ rsync stdlib csdp ]
+  propagatedBuildInputs = [ rsync stdlib ]
     ++ (with rocq-core.ocamlPackages; [ ocaml findlib zarith ]);
 
   buildPhase = ''
