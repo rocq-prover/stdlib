@@ -60,8 +60,9 @@ Module Z.
     pose proof (mod_0_r_ext x y);
     let q := fresh "q" in
     let r := fresh "r" in
-    set (q := x / y) in *;
-    set (r := x mod y) in *;
+    (* Dummy beta-cut to work around #4558, to be removed when the older Rocq version supported is 9.4 *)
+    pose (q := (fun f => f x y) Z.div); change (x / y) with q in *;
+    pose (r := (fun f => f x y) Z.modulo); change (x mod y) with r in *;
     clearbody q r.
   Ltac quot_rem_to_equations_generalize x y :=
     pose proof (Z.quot_rem' x y);
@@ -73,8 +74,9 @@ Module Z.
     pose proof (rem_0_r_ext x y);
     let q := fresh "q" in
     let r := fresh "r" in
-    set (q := Z.quot x y) in *;
-    set (r := Z.rem x y) in *;
+    (* Same beta-cut as above (also to be removed when requiring Rocq >= 9.4). *)
+    pose (q := (fun f => f x y) Z.quot); change (Z.quot x y) with q in *;
+    pose (r := (fun f => f x y) Z.rem); change (Z.rem x y) with r in *;
     clearbody q r.
 
   Ltac div_mod_to_equations_step :=
