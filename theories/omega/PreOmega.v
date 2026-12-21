@@ -52,12 +52,36 @@ Module Z.
   #[local] Lemma divide_alt x y : Z.divide x y -> exists z, y = x * z.
   Proof. intros [z H]; exists z; subst; apply Z.mul_comm. Qed.
 
+  Lemma div_mod_pos_ext x p :
+    x = Zpos p * (x / Zpos p) + x mod Zpos p /\ 0 <= x mod Zpos p < Zpos p.
+  Proof.
+    split; [apply Z.div_mod; discriminate|apply Z.mod_pos_bound; reflexivity].
+  Qed.
+  Lemma div_mod_pow_pos_ext x a b :
+    x = Zpos a ^ Zpos b * (x / Zpos a ^ Zpos b) + x mod Zpos a ^ Zpos b /\
+    0 <= x mod Zpos a ^ Zpos b < Zpos a ^ Zpos b.
+  Proof.
+    assert (H : 0 < Zpos a ^ Zpos b) by (apply Z.pow_pos_nonneg; [reflexivity|discriminate]).
+    split; [apply Z.div_mod|apply Z.mod_pos_bound; exact H].
+    intro H'; rewrite H' in H; discriminate H.
+  Qed.
+
+  (** When the divisor is syntactically positive there is no need to consider the
+      other cases. *)
+  Ltac div_mod_to_equations_pose x y :=
+    lazymatch y with
+    | Zpos ?p => pose proof (div_mod_pos_ext x p) as [? [? ?]]
+    | Zpos ?a ^ Zpos ?b => pose proof (div_mod_pow_pos_ext x a b) as [? [? ?]]
+    | _ =>
+      pose proof (Z.div_mod x y);
+      pose proof (Z.mod_pos_bound x y);
+      pose proof (Z.mod_neg_bound x y);
+      pose proof (div_0_r_ext x y);
+      pose proof (mod_0_r_ext x y)
+    end.
+
   Ltac div_mod_to_equations_generalize x y :=
-    pose proof (Z.div_mod x y);
-    pose proof (Z.mod_pos_bound x y);
-    pose proof (Z.mod_neg_bound x y);
-    pose proof (div_0_r_ext x y);
-    pose proof (mod_0_r_ext x y);
+    div_mod_to_equations_pose x y;
     let q := fresh "q" in
     let r := fresh "r" in
     (* Dummy beta-cut to work around #4558, to be removed when the older Rocq version supported is 9.4 *)
