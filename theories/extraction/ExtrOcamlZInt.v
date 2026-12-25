@@ -35,20 +35,22 @@ Extract Inductive N => int [ "0" "" ]
 
 (** Nota: the "" above is used as an identity function "(fun p->p)" *)
 
-(** Efficient (but uncertified) versions for usual functions *)
+(** Efficient (but uncertified) versions for usual functions.
+    Comparisons and [min]/[max] are explicitly monomorphic on [int]:
+    otherwise the extracted functions are generalized and OCaml compiles
+    them to calls to the (slow) polymorphic comparison of the runtime. *)
 
 Extract Constant Pos.add => "(+)".
 Extract Constant Pos.succ => "Stdlib.Int.succ".
-(* Stdlib.Int.max only available in >= 4.13 *)
-Extract Constant Pos.pred => "fun n -> Stdlib.max 1 (n-1)".
-Extract Constant Pos.sub => "fun n m -> Stdlib.max 1 (n-m)".
+Extract Constant Pos.pred => "fun n -> Stdlib.Int.max 1 (n-1)".
+Extract Constant Pos.sub => "fun n m -> Stdlib.Int.max 1 (n-m)".
 Extract Constant Pos.mul => "( * )".
-Extract Constant Pos.min => "Stdlib.min".
-Extract Constant Pos.max => "Stdlib.max".
+Extract Constant Pos.min => "Stdlib.Int.min".
+Extract Constant Pos.max => "Stdlib.Int.max".
 Extract Constant Pos.compare =>
- "fun x y -> if x=y then Eq else if x<y then Lt else Gt".
+ "fun (x : int) y -> if x=y then Eq else if x<y then Lt else Gt".
 Extract Constant Pos.compare_cont =>
- "fun c x y -> if x=y then c else if x<y then Lt else Gt".
+ "fun c (x : int) y -> if x=y then c else if x<y then Lt else Gt".
 
 
 Extract Constant N.add => "(+)".
@@ -56,13 +58,12 @@ Extract Constant N.succ => "Stdlib.Int.succ".
 Extract Constant N.pred => "fun n -> Stdlib.Int.max 0 (n-1)".
 Extract Constant N.sub => "fun n m -> Stdlib.Int.max 0 (n-m)".
 Extract Constant N.mul => "( * )".
-(* Stdlib.Int.max only available in >= 4.13 *)
-Extract Constant N.min => "Stdlib.min".
-Extract Constant N.max => "Stdlib.max".
+Extract Constant N.min => "Stdlib.Int.min".
+Extract Constant N.max => "Stdlib.Int.max".
 Extract Constant N.div => "fun a b -> if b=0 then 0 else a/b".
 Extract Constant N.modulo => "fun a b -> if b=0 then a else a mod b".
 Extract Constant N.compare =>
- "fun x y -> if x=y then Eq else if x<y then Lt else Gt".
+ "fun (x : int) y -> if x=y then Eq else if x<y then Lt else Gt".
 
 
 Extract Constant Z.add => "(+)".
@@ -72,11 +73,10 @@ Extract Constant Z.sub => "(-)".
 Extract Constant Z.mul => "( * )".
 Extract Constant Z.opp => "(~-)".
 Extract Constant Z.abs => "Stdlib.Int.abs".
-(* Stdlib.Int.max only available in >= 4.13 *)
-Extract Constant Z.min => "Stdlib.min".
-Extract Constant Z.max => "Stdlib.max".
+Extract Constant Z.min => "Stdlib.Int.min".
+Extract Constant Z.max => "Stdlib.Int.max".
 Extract Constant Z.compare =>
- "fun x y -> if x=y then Eq else if x<y then Lt else Gt".
+ "fun (x : int) y -> if x=y then Eq else if x<y then Lt else Gt".
 
 Extract Constant Z.of_N => "fun p -> p".
 Extract Constant Z.abs_N => "Stdlib.Int.abs".
